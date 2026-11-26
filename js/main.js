@@ -11,12 +11,11 @@ const EMBED_URL = "";
 const SLIDES = [
   { src: "assets/slides/slide-01.jpg", title: "1. Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản" },
   { src: "assets/slides/slide-02.jpg", title: "2. Giới thiệu dự án" },
-  { src: "assets/slides/slide-03.jpg", title: "3. Câu hỏi khám phá DNA (Mẫu 1)" },
-  { src: "assets/slides/slide-04.jpg", title: "4. Câu hỏi khám phá DNA (Mẫu 2)" },
-  { src: "assets/slides/slide-05.jpg", title: "5. Cấu trúc phân tử DNA" },
-  { src: "assets/slides/slide-06.jpg", title: "6. Nguyên liệu và chế tạo" },
-  { src: "assets/slides/slide-07.jpg", title: "7. Sản phẩm hoàn thiện" },
-  { src: "assets/slides/slide-08.jpg", title: "8. Câu hỏi vận dụng" }
+  { src: "assets/slides/slide-03.jpg", title: "3. Câu hỏi khám phá" },
+  { src: "assets/slides/slide-04.jpg", title: "4. Cấu trúc phân tử DNA" },
+  { src: "assets/slides/slide-05.jpg", title: "5. Nguyên liệu và chế tạo" },
+  { src: "assets/slides/slide-06.jpg", title: "6. Sản phẩm hoàn thiện" },
+  { src: "assets/slides/slide-07.jpg", title: "7. Câu hỏi vận dụng" }
 ];
 
 const PROJECT_PHOTOS = [
