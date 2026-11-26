@@ -462,15 +462,20 @@ function createHelixRenderer(canvas, options = {}) {
     }
 
     const N = getPairCount();
-    const cx = width * 0.5;
-    const cy = height * 0.5;
-    const R = Math.min(width * (options.radiusRatio ?? 0.25), options.maxRadius ?? 112);
-    const maxPerspScale = focal / Math.max(focal - R, focal * 0.58);
-    const spanH = ((height - 38) * (options.heightRatio ?? 0.90)) / maxPerspScale;
-    const gap = spanH / Math.max(N - 1, 1);
-    const baseTilt = options.baseTilt ?? 0;
+    const baseTilt = options.panoramicHero && width >= 680 ? 1.46 : (options.baseTilt ?? 0);
     const cosTilt = Math.cos(baseTilt + tiltX);
     const sinTilt = Math.sin(baseTilt + tiltX);
+    const isHorizontal = options.panoramicHero && width >= 680;
+    const cx = width * 0.5;
+    const cy = height * 0.5;
+    const R = isHorizontal
+      ? Math.min(height * 0.34, options.maxRadius ?? 86)
+      : Math.min(width * (options.radiusRatio ?? 0.25), options.maxRadius ?? 112);
+    const maxPerspScale = focal / Math.max(focal - R, focal * 0.58);
+    const spanH = isHorizontal
+      ? ((width - 64) * 0.88) / maxPerspScale
+      : ((height - 38) * (options.heightRatio ?? 0.90)) / maxPerspScale;
+    const gap = spanH / Math.max(N - 1, 1);
 
     const s1Points = [];
     const s2Points = [];
@@ -662,11 +667,13 @@ function initHeroOpeningAndHelices() {
   const heroCanvas = $("hero-dna-canvas");
   if (heroCanvas) {
     createHelixRenderer(heroCanvas, {
-      omega: 0.25,
+      pairCount: 24,
+      omega: 0.24,
       growDuration: 1000,
-      radiusRatio: 0.28,
-      maxRadius: 118,
-      nodeRadius: 8.4,
+      panoramicHero: true,
+      radiusRatio: 0.24,
+      maxRadius: 88,
+      nodeRadius: 8.2,
       interactiveDrag: true,
       parallaxTarget: $("hero")
     });
@@ -1411,7 +1418,11 @@ function initSlideViewer() {
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-current", active ? "true" : "false");
       if (active && opts.scrollThumb) {
-        thumbs.scrollTo({ left: Math.max(0, b.offsetLeft - (thumbs.clientWidth - b.clientWidth) * 0.5), behavior: REDUCED_MOTION ? "auto" : "smooth" });
+        if (thumbs.scrollHeight > thumbs.clientHeight + 8) {
+          thumbs.scrollTo({ top: Math.max(0, b.offsetTop - (thumbs.clientHeight - b.clientHeight) * 0.5), behavior: REDUCED_MOTION ? "auto" : "smooth" });
+        } else {
+          thumbs.scrollTo({ left: Math.max(0, b.offsetLeft - (thumbs.clientWidth - b.clientWidth) * 0.5), behavior: REDUCED_MOTION ? "auto" : "smooth" });
+        }
       }
     });
 
@@ -1494,22 +1505,13 @@ function initSlideViewer() {
 /* Scroll Progress Rail & Section Reveals ------------------------------------ */
 
 function initScrollEffects() {
-  const railRungs = document.querySelectorAll("#scroll-dna-rail .rail-rung");
-  const railPct = $("scroll-rail-pct");
+  const topReadFill = $("top-read-fill");
   const railFill = $("timeline-rail-fill");
-  const paths = [$("dna-rail-cyan"), $("dna-rail-violet")].filter(Boolean);
-  const lengths = paths.map((p) => {
-    const len = p.getTotalLength();
-    p.style.strokeDasharray = `${len}`;
-    p.style.strokeDashoffset = `${len}`;
-    return len;
-  });
+  const isHorizTimeline = window.matchMedia("(min-width: 820px)").matches;
 
   const updateRail = (ratio) => {
     const r = Math.max(0, Math.min(1, ratio));
-    paths.forEach((p, i) => { p.style.strokeDashoffset = `${lengths[i] * (1 - r)}`; });
-    railRungs.forEach((rung) => rung.classList.toggle("is-lit", r >= parseFloat(rung.dataset.step || "0")));
-    if (railPct) railPct.textContent = `${Math.round(r * 100)}%`;
+    if (topReadFill) topReadFill.style.transform = `scaleX(${r.toFixed(4)})`;
   };
 
   if (window.gsap && window.ScrollTrigger && !REDUCED_MOTION) {
@@ -1522,11 +1524,11 @@ function initScrollEffects() {
     });
     const timelineWrap = $("process-timeline-wrap");
     if (timelineWrap && railFill) {
-      window.gsap.to(railFill, { scaleY: 1, ease: "none", scrollTrigger: { trigger: timelineWrap, start: "top 68%", end: "bottom 60%", scrub: true } });
+      window.gsap.to(railFill, { [isHorizTimeline ? "scaleX" : "scaleY"]: 1, ease: "none", scrollTrigger: { trigger: timelineWrap, start: "top 72%", end: "bottom 60%", scrub: true } });
     }
     window.ScrollTrigger.create({ trigger: document.body, start: "top top", end: "bottom bottom", onUpdate: (self) => updateRail(self.progress) });
   } else {
-    if (railFill) railFill.style.transform = "scaleY(1)";
+    if (railFill) railFill.style.transform = isHorizTimeline ? "scaleX(1)" : "scaleY(1)";
     let ticking = false;
     const syncNative = () => {
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
