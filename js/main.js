@@ -69,17 +69,7 @@ const PROJECT_PHOTOS = [
 ];
 
 const ALL_LIGHTBOX_ITEMS = [
-  ...PROJECT_PHOTOS.map(({ src, alt, caption }) => ({ src, alt, caption })),
-  {
-    src: "assets/images/anh-06.jpg",
-    alt: "Trang vở viết tay ghi ý tưởng thiết kế, vật liệu sử dụng và bảng quy ước màu base A T G C",
-    caption: "Hình 6. Trang ghi chép viết tay trình bày ý tưởng thiết kế, vật liệu sử dụng và bảng quy ước màu base (trang nháp ghi nhóm 3, bài trình bày chính thức thuộc Nhóm 2)."
-  },
-  {
-    src: "assets/images/anh-07.jpg",
-    alt: "Trang vở viết tay mô tả hai dải bìa carton 1 đến 1,5 cm và góc xoay que kem 30 đến 36 độ",
-    caption: "Hình 7. Trang ghi chép chi tiết cách cắt dải bìa carton 1–1,5 cm, bọc đất sét lên que kem và xoay lệch góc 30°–36° theo chiều xoắn phải."
-  }
+  ...PROJECT_PHOTOS.map(({ src, alt, caption }) => ({ src, alt, caption }))
 ];
 
 const BASE_INFO = {
