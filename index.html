@@ -1,996 +1,349 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản</title>
-  <meta name="description" content="Dự án STEM môn Khoa học tự nhiên lớp 9: Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản của Nhóm 2, lớp 9A4, Trường THCS Hội Nghĩa.">
-  <meta name="theme-color" content="#0B110F">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản">
-  <meta property="og:description" content="Hồ sơ dự án STEM KHTN lớp 9 của Nhóm 2, lớp 9A4, Trường THCS Hội Nghĩa gồm ảnh thực tế, mô phỏng 3D tương tác và bài thuyết trình PowerPoint.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trưng Bày Mô Hình DNA</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230B110F'/%3E%3Cpath d='M10 5 C10 13, 26 13, 26 18 C26 23, 10 23, 10 31' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M26 5 C26 13, 10 13, 10 18 C10 23, 26 23, 26 31' fill='none' stroke='%23E2C285' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-  <link rel="stylesheet" href="css/style.css">
+    header {
+      text-align: center;
+      padding: 1.75rem 1rem 1.25rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem 2.5rem;
+      flex: 1;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .card {
+      grid-column: span 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.featured {
+      grid-column: span 2;
+    }
+
+    .card-img-wrap {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
+    .card.featured .card-img-wrap {
+      aspect-ratio: 16 / 10;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding: 0 1.5rem 3rem;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.125rem;
+      }
+
+      .card {
+        grid-column: span 4;
+        border-radius: var(--radius);
+      }
+
+      .card.featured {
+        grid-column: span 6;
+      }
+
+      .card-img-wrap {
+        aspect-ratio: 1 / 1;
+      }
+
+      .card.featured .card-img-wrap {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 0.75rem 0.9rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .lightbox-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      transform: none;
+      font-size: 1.4rem;
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
-
-  <!-- Lớp hạt giấy mịn và lớp ánh sáng chuyển cảnh toàn trang -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="scene-atmosphere" id="scene-atmosphere" aria-hidden="true"></div>
-
-  <!-- Thanh điều hướng dính tinh gọn kèm thước tiến trình đọc trên mép dưới -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand" aria-label="Dự án STEM DNA">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22">
-            <path d="M9 4 C9 11, 23 11, 23 16 C23 21, 9 21, 9 28" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
-            <path d="M23 4 C23 11, 9 11, 9 16 C9 21, 23 21, 23 28" fill="none" stroke="#E2C285" stroke-width="2" stroke-linecap="round"/>
-            <line x1="11" y1="8" x2="21" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="11" y1="24" x2="21" y2="24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-label">STEM DNA · Nhóm 2</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng các phần">
-        <ul class="nav-list">
-          <li><a href="#intro" class="nav-link">Giới thiệu</a></li>
-          <li><a href="#what-is-dna" class="nav-link">DNA là gì?</a></li>
-          <li><a href="#structure" class="nav-link">Cấu trúc</a></li>
-          <li><a href="#design" class="nav-link">Thiết kế</a></li>
-          <li><a href="#materials" class="nav-link">Nguyên liệu</a></li>
-          <li><a href="#process" class="nav-link">Quy trình</a></li>
-          <li><a href="#product" class="nav-link">Sản phẩm</a></li>
-          <li><a href="#applications" class="nav-link">Ứng dụng</a></li>
-          <li><a href="#team" class="nav-link">Nhóm 2</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions" role="region" aria-label="Truy cập nhanh bài thuyết trình">
-        <a href="#presentation" class="nav-btn nav-btn--ghost">Xem PPTX</a>
-        <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="nav-btn nav-btn--primary">Tải PPTX</a>
-      </div>
-
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Mở menu mục lục" aria-expanded="false" aria-controls="mobile-nav-drawer">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-
-    <div class="mobile-drawer" id="mobile-nav-drawer" data-open="false" hidden>
-      <nav aria-label="Mục lục di động">
-        <ul class="mobile-nav-list">
-          <li><a href="#intro" class="mobile-nav-link">01. Giới thiệu dự án</a></li>
-          <li><a href="#what-is-dna" class="mobile-nav-link">02. DNA là gì?</a></li>
-          <li><a href="#structure" class="mobile-nav-link">03. Cấu trúc phân tử DNA</a></li>
-          <li><a href="#design" class="mobile-nav-link">04. Ý tưởng và thiết kế mô hình</a></li>
-          <li><a href="#materials" class="mobile-nav-link">05. Nguyên liệu và dụng cụ</a></li>
-          <li><a href="#process" class="mobile-nav-link">06. Quy trình chế tạo</a></li>
-          <li><a href="#product" class="mobile-nav-link">07. Sản phẩm hoàn thiện</a></li>
-          <li><a href="#applications" class="mobile-nav-link">08. Ứng dụng và ý nghĩa</a></li>
-          <li><a href="#presentation" class="mobile-nav-link">09. Bài thuyết trình</a></li>
-          <li><a href="#team" class="mobile-nav-link">10. Nhóm thực hiện</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="top-read-track" aria-hidden="true">
-      <div class="top-read-fill" id="top-read-fill"></div>
-    </div>
+  <header>
+    <h1>Trưng Bày Mô Hình DNA</h1>
+    <p>Bộ sưu tập ảnh mô hình cấu trúc xoắn kép DNA và tập thể nhóm thực hiện</p>
   </header>
 
-  <main id="main-content">
-    <!-- 1. HERO: Tối sâu Botanical Noir, sân khấu 3D không khung cứng cho phép kéo xoay bằng tay/chuột -->
-    <section class="hero-section theme-obsidian" id="hero" data-theme="dark" aria-labelledby="hero-title">
-      <div class="hero-ambient" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-kicker-row">
-            <span class="kicker-tag">Dự thi STEM cấp Thành phố · KHTN 9</span>
-            <span class="kicker-unit">Nhóm 2 · Lớp 9A4 · THCS Hội Nghĩa</span>
-          </div>
-
-          <h1 id="hero-title" class="hero-title">
-            <span class="hero-line-main">Thiết kế mô hình cấu trúc phân tử <span class="dna-italic">DNA</span></span>
-            <span class="hero-line-sub">từ vật liệu đơn giản</span>
-          </h1>
-
-          <p class="hero-lead">
-            Mô hình vật lý thực hành sử dụng que kem gỗ, đất sét khô bốn màu và bìa carton tái chế để tái hiện chính xác chuỗi xoắn kép cùng các cặp base bổ sung A–T và G–C.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#presentation" class="btn btn-amber mag-btn">
-              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="8.5,6.8 13,8.8 8.5,10.8" fill="currentColor"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <span>Xem bài thuyết trình</span>
-            </a>
-            <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="btn btn-outline-light mag-btn">
-              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3.5v8.5m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Tải file PPTX</span>
-            </a>
-          </div>
-
-          <dl class="hero-index-bar">
-            <div>
-              <dt>Bài trình bày</dt>
-              <dd>7 slide · 34,8 MB</dd>
-            </div>
-            <div>
-              <dt>Tư liệu thật</dt>
-              <dd>5 ảnh thực hành · 2 trang ghi chép</dd>
-            </div>
-            <div>
-              <dt>Góc xoắn mô hình</dt>
-              <dd>30°–36° theo chiều phải</dd>
-            </div>
-          </dl>
+  <main>
+    <section class="gallery" aria-label="Thư viện ảnh">
+      <article class="card featured" data-index="0">
+        <div class="card-img-wrap">
+          <img src="images/group-stem-1.jpg" alt="Nhóm lớp 9A4 trình bày sản phẩm STEM" loading="lazy" />
         </div>
-
-        <!-- Helix 3D điêu khắc trên Canvas 2D có lực quán tính khi kéo xoay -->
-        <div class="hero-helix-stage">
-          <div class="helix-caliper-top">
-            <span>5' → 3' · Kéo để xoay 360°</span>
-            <span class="caliper-metric">Ø 2 nm · 3,4 nm / vòng</span>
-          </div>
-          <div class="hero-canvas-frame">
-            <svg class="hero-reticle" viewBox="0 0 360 360" aria-hidden="true">
-              <circle cx="180" cy="180" r="154" fill="none" stroke="rgba(45, 212, 191, 0.16)" stroke-width="1" stroke-dasharray="4 8"/>
-              <circle cx="180" cy="180" r="118" fill="none" stroke="rgba(226, 194, 133, 0.12)" stroke-width="1"/>
-              <line x1="180" y1="14" x2="180" y2="346" stroke="rgba(244, 239, 230, 0.08)" stroke-width="1" stroke-dasharray="3 6"/>
-            </svg>
-            <canvas id="hero-dna-canvas" class="hero-canvas" aria-label="Mô hình DNA 3D tương tác, có thể kéo để xoay"></canvas>
-          </div>
-          <div class="helix-legend-strip">
-            <span><i class="swatch swatch--a"></i>Adenine (Đỏ)</span>
-            <span><i class="swatch swatch--t"></i>Thymine (Vàng)</span>
-            <span><i class="swatch swatch--g"></i>Guanine (Biển)</span>
-            <span><i class="swatch swatch--c"></i>Cytosine (Lá)</span>
-          </div>
+        <div class="card-body">
+          <h2 class="card-title">Trình Bày Sản Phẩm STEM Lớp 9A4</h2>
+          <p class="card-desc">Tập thể nhóm chụp ảnh cùng mô hình DNA Bầu Trời Đêm trước bảng trình chiếu.</p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- 2. GIỚI THIỆU DỰ ÁN (Deep Emerald Jade #102421 thay thế hoàn toàn nền trắng) -->
-    <section class="section theme-jade" id="intro" data-theme="jade" aria-labelledby="intro-title">
-      <div class="container intro-layout">
-        <div class="intro-left">
-          <span class="sec-num">01</span>
-          <span class="sec-kicker">Đặt vấn đề</span>
-          <h2 id="intro-title" class="sec-title">Giới thiệu dự án</h2>
-          <p class="sec-desc">Hồ sơ học tập môn Khoa học tự nhiên lớp 9 do Nhóm 2, lớp 9A4 thiết kế và thuyết trình.</p>
+      <article class="card featured" data-index="1">
+        <div class="card-img-wrap">
+          <img src="images/group-photo.jpg" alt="Nhóm học sinh chụp ảnh cùng mô hình DNA" loading="lazy" />
         </div>
-
-        <div class="intro-right">
-          <div class="scrub-prose" id="intro-scrub-prose">
-            <p class="scrub-lead">
-              Phân tử DNA có đường kính chỉ khoảng 2 nm nên không thể nhìn trực tiếp bằng mắt thường, dễ gây nhầm lẫn về cấu trúc ba chiều khi chỉ quan sát hình vẽ phẳng trong sách giáo khoa.
-            </p>
-            <p class="scrub-lead">
-              Dự án Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản tái hiện hai mạch xoắn đối song song và bốn loại base A, T, G, C bằng que kem gỗ cùng đất sét khô, giúp người học quan sát trực quan ngay trên bàn học.
-            </p>
-          </div>
-
-          <div class="specs-grid">
-            <article class="surface-card">
-              <span class="card-bar card-bar--teal"></span>
-              <span class="meta-label">Môn học</span>
-              <strong>KHTN lớp 9</strong>
-            </article>
-            <article class="surface-card">
-              <span class="card-bar card-bar--amber"></span>
-              <span class="meta-label">Loại dự án</span>
-              <strong>Mô hình vật lý</strong>
-              <p>Que kem gỗ, đất sét khô 4 màu và bìa carton</p>
-            </article>
-            <article class="surface-card">
-              <span class="card-bar card-bar--coral"></span>
-              <span class="meta-label">Đơn vị thực hiện</span>
-              <strong>Nhóm 2 · Lớp 9A4</strong>
-              <p>Trường THCS Hội Nghĩa · GVHD Đỗ Thị Tuyết Ngân</p>
-            </article>
-          </div>
+        <div class="card-body">
+          <h2 class="card-title">Nhóm Thực Hiện</h2>
+          <p class="card-desc">Các thành viên chụp ảnh lưu niệm tại lớp học cùng mô hình xoắn kép DNA.</p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- 3. DNA LÀ GÌ? (Botanical Noir: Accordion kết nối hình vẽ SVG nét động bằng stroke-dashoffset) -->
-    <section class="section theme-botanical" id="what-is-dna" data-theme="dark" aria-labelledby="dna-what-title">
-      <div class="watermark-dna" aria-hidden="true">DNA</div>
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">02</span>
-            <span class="sec-kicker">Kiến thức nền</span>
-            <h2 id="dna-what-title" class="sec-title">DNA là gì?</h2>
-          </div>
-          <p class="sec-lead">
-            DNA (Deoxyribonucleic acid) là đại phân tử lưu giữ và truyền đạt thông tin di truyền của tế bào qua các thế hệ.
-          </p>
-  </header>
-
-        <div class="concept-grid">
-          <div class="concept-list" id="concept-accordion">
-            <article class="concept-item" data-part="nucleotide" data-open="true">
-              <button type="button" class="concept-trigger" aria-expanded="true">
-                <span class="concept-idx">01</span>
-                <span class="concept-name">Nucleotide</span>
-                <span class="concept-plus" aria-hidden="true"></span>
-              </button>
-              <div class="concept-panel">
-                <div class="concept-panel-inner">
-                  <p>
-                    DNA cấu tạo theo nguyên tắc đa phân từ nhiều đơn phân gọi là nucleotide. Mỗi nucleotide gồm một nhóm phosphate (-PO<sub>4</sub>), một đường deoxyribose (C<sub>5</sub>H<sub>10</sub>O<sub>4</sub>) và một base nitơ.
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="concept-item" data-part="base" data-open="false">
-              <button type="button" class="concept-trigger" aria-expanded="false">
-                <span class="concept-idx">02</span>
-                <span class="concept-name">Bốn loại base nitơ</span>
-                <span class="concept-plus" aria-hidden="true"></span>
-              </button>
-              <div class="concept-panel">
-                <div class="concept-panel-inner">
-                  <p>
-                    Gồm Adenine (A), Thymine (T), Guanine (G) và Cytosine (C). Hai mạch ghép cặp theo nguyên tắc bổ sung: A luôn nối với T bằng 2 liên kết hydro, G luôn nối với C bằng 3 liên kết hydro.
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="concept-item" data-part="helix" data-open="false">
-              <button type="button" class="concept-trigger" aria-expanded="false">
-                <span class="concept-idx">03</span>
-                <span class="concept-name">Cấu trúc xoắn kép</span>
-                <span class="concept-plus" aria-hidden="true"></span>
-              </button>
-              <div class="concept-panel">
-                <div class="concept-panel-inner">
-                  <p>
-                    Hai mạch polynucleotide chạy đối song song (5'–3' và 3'–5') cùng xoắn đều quanh một trục. Khung đường–phosphate nằm phía ngoài nâng đỡ, các cặp base quay vào phía trong.
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="concept-viewer-box">
-            <span class="meta-label">Minh họa tương tác</span>
-            <svg viewBox="0 0 380 260" class="concept-svg" id="concept-svg" data-focus="nucleotide" role="img" aria-label="Minh họa cấu tạo nucleotide, liên kết bổ sung và hai mạch xoắn đối song song">
-              <g class="svg-layer svg-layer--nuc">
-                <circle cx="64" cy="84" r="24" fill="rgba(45, 212, 191, 0.16)" stroke="#2DD4BF" stroke-width="2"/>
-                <text x="64" y="89" text-anchor="middle" fill="#F4F0E6" font-size="13" font-weight="600">PO₄</text>
-                <line class="anim-bond" x1="88" y1="94" x2="132" y2="116" stroke="#C5CEC9" stroke-width="2"/>
-                <polygon points="168,94 202,118 188,158 148,158 134,118" fill="rgba(226, 194, 133, 0.16)" stroke="#E2C285" stroke-width="2"/>
-                <text x="168" y="132" text-anchor="middle" fill="#F4F0E6" font-size="12" font-weight="600">Đường C₅</text>
-                <line class="anim-bond" x1="202" y1="128" x2="240" y2="128" stroke="#C5CEC9" stroke-width="2"/>
-                <rect x="240" y="102" width="106" height="52" rx="6" fill="rgba(244, 63, 94, 0.18)" stroke="#FB7185" stroke-width="2"/>
-                <text x="293" y="133" text-anchor="middle" fill="#F4F0E6" font-size="12.5" font-weight="600">Base A/T/G/C</text>
-                <text x="64" y="128" text-anchor="middle" fill="#C5CEC9" font-size="11">Phosphate</text>
-                <text x="168" y="182" text-anchor="middle" fill="#C5CEC9" font-size="11">Deoxyribose</text>
-                <text x="293" y="176" text-anchor="middle" fill="#C5CEC9" font-size="11">Base nitơ</text>
-              </g>
-
-              <g class="svg-layer svg-layer--base">
-                <rect x="42" y="54" width="110" height="48" rx="6" fill="rgba(239, 68, 68, 0.20)" stroke="#EF4444" stroke-width="2"/>
-                <text x="97" y="83" text-anchor="middle" fill="#F4F0E6" font-size="14" font-weight="600">A (Adenine)</text>
-                <line x1="158" y1="71" x2="222" y2="71" stroke="#2DD4BF" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <line x1="158" y1="85" x2="222" y2="85" stroke="#2DD4BF" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <text x="190" y="61" text-anchor="middle" fill="#2DD4BF" font-size="11" font-weight="600">2H</text>
-                <rect x="228" y="54" width="110" height="48" rx="6" fill="rgba(245, 158, 11, 0.20)" stroke="#F59E0B" stroke-width="2"/>
-                <text x="283" y="83" text-anchor="middle" fill="#F4F0E6" font-size="14" font-weight="600">T (Thymine)</text>
-
-                <rect x="42" y="152" width="110" height="48" rx="6" fill="rgba(14, 165, 233, 0.20)" stroke="#38BDF8" stroke-width="2"/>
-                <text x="97" y="181" text-anchor="middle" fill="#F4F0E6" font-size="14" font-weight="600">G (Guanine)</text>
-                <line x1="158" y1="164" x2="222" y2="164" stroke="#E2C285" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <line x1="158" y1="176" x2="222" y2="176" stroke="#E2C285" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <line x1="158" y1="188" x2="222" y2="188" stroke="#E2C285" stroke-width="2.2" stroke-dasharray="5 4"/>
-                <text x="190" y="154" text-anchor="middle" fill="#E2C285" font-size="11" font-weight="600">3H</text>
-                <rect x="228" y="152" width="110" height="48" rx="6" fill="rgba(16, 185, 129, 0.20)" stroke="#34D399" stroke-width="2"/>
-                <text x="283" y="181" text-anchor="middle" fill="#F4F0E6" font-size="14" font-weight="600">C (Cytosine)</text>
-              </g>
-
-              <g class="svg-layer svg-layer--helix">
-                <path d="M126 32 C126 84, 254 84, 254 130 C254 176, 126 176, 126 228" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M254 32 C254 84, 126 84, 126 130 C126 176, 254 176, 254 228" fill="none" stroke="#E2C285" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="138" y1="56" x2="242" y2="56" stroke="#F4F0E6" stroke-width="2"/>
-                <line x1="164" y1="92" x2="216" y2="92" stroke="#F4F0E6" stroke-width="2"/>
-                <line x1="164" y1="168" x2="216" y2="168" stroke="#F4F0E6" stroke-width="2"/>
-                <line x1="138" y1="204" x2="242" y2="204" stroke="#F4F0E6" stroke-width="2"/>
-                <text x="96" y="42" fill="#2DD4BF" font-size="12" font-weight="600">5'</text>
-                <text x="96" y="226" fill="#2DD4BF" font-size="12" font-weight="600">3'</text>
-                <text x="274" y="42" fill="#E2C285" font-size="12" font-weight="600">3'</text>
-                <text x="274" y="226" fill="#E2C285" font-size="12" font-weight="600">5'</text>
-                <text x="190" y="246" text-anchor="middle" fill="#C5CEC9" font-size="11.5">Hai mạch đối song song</text>
-              </g>
-            </svg>
-          </div>
+      <article class="card" data-index="2">
+        <div class="card-img-wrap">
+          <img src="images/dna-model-1.jpg" alt="Mô hình DNA xoắn kép thủ công" loading="lazy" />
         </div>
-      </div>
-    </section>
-
-    <!-- 4. CẤU TRÚC PHÂN TỬ DNA (Chuyển đổi Chế độ Phân tử ↔ Que kem Nhóm 2 + Kéo xoay 360° + Mini game) -->
-    <section class="section theme-obsidian structure-sec" id="structure" data-theme="dark" aria-labelledby="structure-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">03</span>
-            <span class="sec-kicker">Phòng thí nghiệm tương tác</span>
-            <h2 id="structure-title" class="sec-title">Cấu trúc phân tử DNA</h2>
-          </div>
-          <p class="sec-lead">
-            Kéo trực tiếp trên mô hình để xoay, chuyển sang chế độ que kem gỗ của Nhóm 2 hoặc chọn từng bậc base để xem số liên kết hydro.
-          </p>
-  </header>
-
-        <div class="anatomy-tabs" id="anatomy-tabs" role="tablist" aria-label="Chú thích cấu trúc DNA">
-          <button type="button" class="anatomy-tab is-active" data-focus-type="backbone" role="tab" aria-selected="true">
-            <span class="tab-idx">01</span>
-            <strong>Khung đường–phosphate</strong>
-            <span>Hai dải xoắn đối song song 5'–3' và 3'–5' phía ngoài</span>
-          </button>
-          <button type="button" class="anatomy-tab" data-focus-type="AT" role="tab" aria-selected="false">
-            <span class="tab-idx">02</span>
-            <strong>Cặp A–T · 2 liên kết hydro</strong>
-            <span>Adenine ghép Thymine (Que gỗ nửa đỏ – nửa vàng)</span>
-          </button>
-          <button type="button" class="anatomy-tab" data-focus-type="GC" role="tab" aria-selected="false">
-            <span class="tab-idx">03</span>
-            <strong>Cặp G–C · 3 liên kết hydro</strong>
-            <span>Guanine ghép Cytosine (Nửa xanh biển – nửa xanh lá)</span>
-          </button>
+        <div class="card-body">
+          <h2 class="card-title">Mô Hình Xoắn Kép DNA</h2>
+          <p class="card-desc">Mô hình thủ công với hai mạch xoắn hồng và các cặp bazơ nitơ A-T, G-C.</p>
         </div>
+      </article>
 
-        <div class="lab-shell">
-          <div class="lab-canvas-col">
-            <div class="lab-toolbar">
-              <button type="button" class="ctrl-btn" id="helix-style-btn" aria-pressed="false">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="3" y="8" width="14" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>Chế độ que kem (Nhóm 2)</span>
-              </button>
-              <button type="button" class="ctrl-btn" id="helix-play-btn" aria-pressed="true">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="5" y="4.5" width="3" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="4.5" width="3" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>Dừng xoay</span>
-              </button>
-              <button type="button" class="ctrl-btn" id="helix-labels-btn" aria-pressed="true">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10s3-4.5 7-4.5S17 10 17 10s-3 4.5-7 4.5S3 10 3 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>Ẩn tên base</span>
-              </button>
-            </div>
-
-            <div class="seq-preset-row" id="seq-preset-btns" role="group" aria-label="Chọn mẫu trình tự DNA">
-              <span class="preset-label">Trình tự mẫu:</span>
-              <button type="button" class="preset-chip is-active" data-preset="default">Mẫu Nhóm 2 (Cân bằng)</button>
-              <button type="button" class="preset-chip" data-preset="gc">Giàu G≡C (Bền nhiệt)</button>
-              <button type="button" class="preset-chip" data-preset="at">Giàu A=T (Dễ tách mạch)</button>
-            </div>
-
-            <div class="lab-canvas-stage">
-              <canvas id="interactive-dna-canvas" class="interactive-canvas" tabindex="0" aria-label="Mô hình chuỗi xoắn DNA 3D tương tác từng cặp base"></canvas>
-            </div>
-
-            <div class="pair-pills-row" id="pair-pills-row" role="group" aria-label="Chọn cặp base"></div>
-          </div>
-
-          <aside class="lab-inspector" aria-live="polite" aria-label="Thông số cặp base đang chọn">
-            <div class="insp-top">
-              <span class="meta-label">Cặp đang chọn <strong id="insp-idx">#1</strong></span>
-              <div class="insp-top-actions">
-                <span class="bond-pill" id="insp-bond-status">2 liên kết hydro</span>
-                <button type="button" class="ctrl-btn ctrl-btn--compact" id="mutate-pair-btn" title="Đổi loại base tại bậc đang chọn">Đảo base</button>
-              </div>
-            </div>
-
-            <div class="insp-bases-box" id="insp-bases-box">
-              <div class="insp-chip">
-                <span class="chip-dot" id="insp-left-dot"></span>
-                <span class="chip-code" id="insp-left-code">A</span>
-                <span class="chip-name" id="insp-left-name">Adenine</span>
-              </div>
-              <div class="insp-h-lines" id="insp-bond-bars" aria-hidden="true"><span></span><span></span></div>
-              <div class="insp-chip">
-                <span class="chip-dot" id="insp-right-dot"></span>
-                <span class="chip-code" id="insp-right-code">T</span>
-                <span class="chip-name" id="insp-right-name">Thymine</span>
-              </div>
-            </div>
-
-            <h3 id="insp-title" class="insp-title">Adenine (A) và Thymine (T)</h3>
-            <p id="insp-desc" class="insp-desc">
-              Adenine (A) liên kết với Thymine (T) bằng 2 liên kết hydro (A = T), giữ đường kính chuỗi xoắn ổn định ở mức 2 nm.
-            </p>
-
-            <dl class="insp-specs">
-              <div>
-                <dt>Chiều hai mạch</dt>
-                <dd>Mạch 1 (5'–3') đối song song mạch 2 (3'–5')</dd>
-              </div>
-              <div>
-                <dt>Quy ước trên mô hình Nhóm 2</dt>
-                <dd id="insp-model-color">Nửa đỏ (A) và nửa vàng (T)</dd>
-              </div>
-            </dl>
-
-            <div class="seq-telemetry" id="seq-telemetry">
-              <div class="telemetry-row">
-                <span>Toàn đoạn 12 cặp (4,08 nm)</span>
-                <strong id="telemetry-hbonds">30 liên kết hydro</strong>
-              </div>
-              <div class="thermal-meter" aria-hidden="true">
-                <div class="thermal-fill" id="thermal-meter-fill"></div>
-              </div>
-              <p class="telemetry-note" id="telemetry-note">6 cặp A=T và 6 cặp G≡C tạo độ bền nhiệt cân bằng cho đoạn phân tử.</p>
-            </div>
-          </aside>
+      <article class="card" data-index="3">
+        <div class="card-img-wrap">
+          <img src="images/dna-model-2.jpg" alt="Mô hình DNA chủ đề bầu trời đêm" loading="lazy" />
         </div>
-
-        <!-- Mini game Ghép cặp trên nền console emerald sâu -->
-        <div class="pairing-surface" id="pairing-widget">
-          <div class="pairing-head">
-            <div>
-              <span class="meta-label">Minh họa kiến thức · Nguyên tắc bổ sung</span>
-              <h3>Thử thách ghép cặp bổ sung</h3>
-            </div>
-            <div class="pairing-head-right">
-              <span class="pairing-score" id="pairing-score">0 / 6</span>
-              <button type="button" class="ctrl-btn ctrl-btn--surface" id="widget-reset-btn">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 1 1.6 3.9M4.5 10V6.5m0 3.5H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Chơi lại</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="pairing-board" id="pairing-board" aria-live="polite"></div>
-
-          <div class="pairing-footer">
-            <p class="pairing-status" id="pairing-status">Chọn base bổ sung cho ô đầu tiên đang đánh dấu</p>
-            <div class="base-pick-group" role="group" aria-label="Chọn base ghép cặp">
-              <button type="button" class="base-pick-btn base-pick-btn--a" data-pick="A">A <span>Adenine</span></button>
-              <button type="button" class="base-pick-btn base-pick-btn--t" data-pick="T">T <span>Thymine</span></button>
-              <button type="button" class="base-pick-btn base-pick-btn--g" data-pick="G">G <span>Guanine</span></button>
-              <button type="button" class="base-pick-btn base-pick-btn--c" data-pick="C">C <span>Cytosine</span></button>
-            </div>
-          </div>
+        <div class="card-body">
+          <h2 class="card-title">Mô Hình DNA Bầu Trời Đêm</h2>
+          <p class="card-desc">Thiết kế sáng tạo với nền trăng sao, các liên kết màu sắc và chú thích chi tiết.</p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- 5. Ý TƯỞNG VÀ THIẾT KẾ MÔ HÌNH (Smoked Walnut + Bản vẽ kỹ thuật cyanotype + Ghi chép viết tay) -->
-    <section class="section theme-walnut" id="design" data-theme="walnut" aria-labelledby="design-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">04</span>
-            <span class="sec-kicker">Thiết kế mô hình</span>
-            <h2 id="design-title" class="sec-title">Ý tưởng và thiết kế mô hình</h2>
-          </div>
-          <p class="sec-lead">
-            Hai dải bìa carton 1–1,5 cm uốn quanh trục đứng kết hợp các bậc que kem xoay đều góc 30°–36° theo chiều xoắn phải.
-          </p>
-  </header>
-
-        <div class="design-grid">
-          <article class="surface-card">
-            <h3>Cơ sở thiết kế từ vở ghi chép</h3>
-            <p>
-              Nhóm chọn dạng xoắn kép dựng đứng bên trong khung thùng carton sơn nền xanh dương để dễ trưng bày và giữ dáng. Mỗi que kem được bọc đất sét khô bốn màu chia đôi hai nửa theo từng cặp base bổ sung.
-            </p>
-            <table class="color-code-table">
-              <caption>Quy ước màu sắc 4 loại base nitơ</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Cặp base</th>
-                  <th scope="col">Màu đất sét / bút</th>
-                  <th scope="col">Cách ghép que gỗ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>A – T</td>
-                  <td><i class="swatch swatch--a"></i>Đỏ và <i class="swatch swatch--t"></i>Vàng</td>
-                  <td>Nửa đỏ ghép nửa vàng</td>
-                </tr>
-                <tr>
-                  <td>G – C</td>
-                  <td><i class="swatch swatch--g"></i>Xanh biển và <i class="swatch swatch--c"></i>Xanh lá</td>
-                  <td>Nửa xanh biển ghép nửa xanh lá</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="dims-line">
-              <strong>Thông số từ ghi chép:</strong> Hai dải mạch carton bản 1–1,5 cm; bậc que kem xoay lệch 30°–36° theo chiều xoắn phải.
-            </p>
-          </article>
-
-          <div class="surface-card blueprint-card">
-            <div class="blueprint-head">
-              <span class="meta-label">Bản vẽ lắp ghép kỹ thuật</span>
-              <button type="button" class="ctrl-btn ctrl-btn--walnut" id="blueprint-explode-btn" aria-pressed="false">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3l6 3.5v7L10 17l-6-3.5v-7L10 3zm0 7l6-3.5M10 10v7m0-7L4 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                <span>Tách 5 lớp cấu tạo</span>
-              </button>
-            </div>
-            <svg viewBox="-32 -10 584 360" class="blueprint-svg" id="blueprint-svg" data-exploded="false" data-focus-layer="all" role="img" aria-label="Sơ đồ cấu tạo mô hình 5 lớp: viền xốp trắng, hộp carton nền xanh, trục đứng, hai mạch khung và que kem xoay xoắn">
-              <g class="bp-layer" data-layer="2">
-                <rect x="64" y="18" width="176" height="304" rx="6" fill="rgba(45, 212, 191, 0.12)" stroke="#5EEAD4" stroke-width="1.5"/>
-              </g>
-              <g class="bp-layer" data-layer="1">
-                <rect x="64" y="18" width="176" height="14" rx="2" fill="#CBD5E1" stroke="#5EEAD4" stroke-width="1.2"/>
-                <rect x="64" y="308" width="176" height="14" rx="2" fill="#CBD5E1" stroke="#5EEAD4" stroke-width="1.2"/>
-              </g>
-              <g class="bp-layer" data-layer="3">
-                <line x1="152" y1="32" x2="152" y2="308" stroke="#F59E0B" stroke-width="3.2" stroke-dasharray="6 3"/>
-              </g>
-              <g class="bp-layer" data-layer="5" stroke-width="6.5" stroke-linecap="round">
-                <line x1="108" y1="62" x2="152" y2="62" stroke="#EF4444"/><line x1="152" y1="62" x2="196" y2="62" stroke="#F59E0B"/>
-                <line x1="94" y1="90" x2="152" y2="90" stroke="#0EA5E9"/><line x1="152" y1="90" x2="210" y2="90" stroke="#10B981"/>
-                <line x1="96" y1="118" x2="152" y2="118" stroke="#F59E0B"/><line x1="152" y1="118" x2="208" y2="118" stroke="#EF4444"/>
-                <line x1="116" y1="146" x2="152" y2="146" stroke="#10B981"/><line x1="152" y1="146" x2="188" y2="146" stroke="#0EA5E9"/>
-                <line x1="130" y1="174" x2="152" y2="174" stroke="#EF4444"/><line x1="152" y1="174" x2="174" y2="174" stroke="#F59E0B"/>
-                <line x1="108" y1="202" x2="152" y2="202" stroke="#0EA5E9"/><line x1="152" y1="202" x2="196" y2="202" stroke="#10B981"/>
-                <line x1="94" y1="230" x2="152" y2="230" stroke="#F59E0B"/><line x1="152" y1="230" x2="210" y2="230" stroke="#EF4444"/>
-                <line x1="102" y1="258" x2="152" y2="258" stroke="#10B981"/><line x1="152" y1="258" x2="202" y2="258" stroke="#0EA5E9"/>
-                <line x1="116" y1="286" x2="152" y2="286" stroke="#EF4444"/><line x1="152" y1="286" x2="188" y2="286" stroke="#F59E0B"/>
-              </g>
-              <g class="bp-layer" data-layer="4">
-                <path d="M108 62 C82 100, 222 144, 196 202 C182 238, 87 260, 116 286" fill="none" stroke="#E2C285" stroke-width="2.4"/>
-                <path d="M196 62 C222 100, 82 144, 108 202 C122 238, 217 260, 188 286" fill="none" stroke="#E2C285" stroke-width="2.4"/>
-                <g fill="#F4EFE6" stroke="#0E1F26" stroke-width="1.3">
-                  <circle cx="108" cy="62" r="4.5"/><circle cx="196" cy="62" r="4.5"/>
-                  <circle cx="94" cy="90" r="4.5"/><circle cx="210" cy="90" r="4.5"/>
-                  <circle cx="96" cy="118" r="4.5"/><circle cx="208" cy="118" r="4.5"/>
-                  <circle cx="116" cy="146" r="4.5"/><circle cx="188" cy="146" r="4.5"/>
-                  <circle cx="130" cy="174" r="4.5"/><circle cx="174" cy="174" r="4.5"/>
-                  <circle cx="108" cy="202" r="4.5"/><circle cx="196" cy="202" r="4.5"/>
-                  <circle cx="94" cy="230" r="4.5"/><circle cx="210" cy="230" r="4.5"/>
-                  <circle cx="102" cy="258" r="4.5"/><circle cx="202" cy="258" r="4.5"/>
-                  <circle cx="116" cy="286" r="4.5"/><circle cx="188" cy="286" r="4.5"/>
-                </g>
-              </g>
-              <g stroke="#5EEAD4" stroke-width="1" stroke-dasharray="3 3" opacity="0.65">
-                <line x1="252" y1="25" x2="296" y2="25"/>
-                <line x1="252" y1="74" x2="296" y2="74"/>
-                <line x1="252" y1="136" x2="296" y2="136"/>
-                <line x1="252" y1="200" x2="296" y2="200"/>
-                <line x1="252" y1="258" x2="296" y2="258"/>
-              </g>
-              <g fill="#F4EFE6" font-size="11.5" font-weight="600">
-                <text x="302" y="29">1. Viền xốp trắng</text>
-                <text x="302" y="78">2. Hộp carton nền xanh</text>
-                <text x="302" y="140">3. Trục carton đứng</text>
-                <text x="302" y="204">4. Hai mạch khung (1–1,5 cm)</text>
-                <text x="302" y="262">5. Que kem xoay 30°–36°</text>
-              </g>
-            </svg>
-            <div class="bp-legend-row" id="bp-legend-row" role="group" aria-label="Chọn lớp cấu tạo để phóng nổi bật">
-              <button type="button" class="bp-chip is-active" data-bp-layer="all">Tất cả 5 lớp</button>
-              <button type="button" class="bp-chip" data-bp-layer="1">1. Viền xốp</button>
-              <button type="button" class="bp-chip" data-bp-layer="2">2. Hộp carton</button>
-              <button type="button" class="bp-chip" data-bp-layer="3">3. Trục tâm</button>
-              <button type="button" class="bp-chip" data-bp-layer="4">4. Mạch 1–1,5 cm</button>
-              <button type="button" class="bp-chip" data-bp-layer="5">5. Que kem (cặp base)</button>
-            </div>
-            <p class="bp-part-note" id="bp-part-note">Bấm "Tách 5 lớp cấu tạo" hoặc chọn từng lớp vật liệu để kiểm tra cấu trúc lắp ghép của Nhóm 2.</p>
-          </div>
+      <article class="card" data-index="4">
+        <div class="card-img-wrap">
+          <img src="images/group-stem-2.jpg" alt="Các thành viên nhóm bên mô hình DNA" loading="lazy" />
         </div>
-      </div>
-    </section>
-
-    <!-- 6. NGUYÊN LIỆU VÀ DỤNG CỤ (Botanical Noir: Bảng vật liệu + Bento Gallery desktop / Vuốt ngang mobile) -->
-    <section class="section theme-botanical" id="materials" data-theme="dark" aria-labelledby="materials-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">05</span>
-            <span class="sec-kicker">Chuẩn bị vật tư</span>
-            <h2 id="materials-title" class="sec-title">Nguyên liệu và dụng cụ</h2>
-          </div>
-          <p class="sec-lead">
-            Sử dụng các vật liệu phổ thông, dễ tìm và tận dụng thùng carton tái chế trong sinh hoạt.
-          </p>
-  </header>
-
-        <div class="materials-editorial-layout">
-          <div class="materials-pair">
-            <div class="dark-card">
-              <h3>Nguyên liệu chế tạo</h3>
-              <ul class="bullet-list">
-                <li>Que kem gỗ bản rộng dùng tạo các bậc cặp base nitơ</li>
-                <li>Đất sét khô màu trắng và bốn màu đỏ, vàng, xanh biển, xanh lá</li>
-                <li>Thùng carton tái chế và bìa carton làm hộp đứng, trục tâm, hai mạch khung</li>
-                <li>Thanh xốp trắng cắt góc bo viền khung hộp</li>
-                <li>Keo nến dùng cùng súng bắn keo theo thiết kế của nhóm</li>
-              </ul>
-            </div>
-            <div class="dark-card">
-              <h3>Dụng cụ thi công</h3>
-              <ul class="bullet-list">
-                <li>Khay bút lông màu acrylic nhiều màu thân trắng (Hình 1, Hình 3)</li>
-                <li>Bộ lọ màu nước nhãn Water Color, lọ màu vàng, lọ đỏ và cọ cán xanh (Hình 1, 2, 4)</li>
-                <li>Súng bắn keo nóng cố định các bậc que gỗ và dải mạch</li>
-                <li>Khay xốp trắng nhiều rãnh, chai nhựa, cốc nhựa dùng trong khâu chuẩn bị màu</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="gallery-bento" id="stagger-gallery" aria-label="Ảnh chụp thực tế nguyên liệu và công đoạn chuẩn bị"></div>
+        <div class="card-body">
+          <h2 class="card-title">Khoảnh Khắc Lưu Niệm</h2>
+          <p class="card-desc">Các thành viên nhóm tạo dáng bên sản phẩm mô hình DNA.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- 7. QUY TRÌNH CHẾ TẠO (Smoked Walnut + Timeline mượt có thanh tiến trình) -->
-    <section class="section theme-walnut" id="process" data-theme="walnut" aria-labelledby="process-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">06</span>
-            <span class="sec-kicker">Thực hành chế tạo</span>
-            <h2 id="process-title" class="sec-title">Quy trình chế tạo</h2>
-          </div>
-          <p class="sec-lead">
-            Trình tự các công đoạn lắp ghép ghi nhận qua ảnh chụp thực tế và bản ghi chép thiết kế của Nhóm 2.
-          </p>
-  </header>
-
-        <div class="process-timeline-wrap" id="process-timeline-wrap">
-          <div class="timeline-rail" aria-hidden="true">
-            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
-          </div>
-          <div class="process-steps-list" id="process-track"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. SẢN PHẨM HOÀN THIỆN (Botanical Noir: Khung trưng bày 4:3 rõ mặt học sinh và sản phẩm) -->
-    <section class="section theme-botanical" id="product" data-theme="dark" aria-labelledby="product-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">07</span>
-            <span class="sec-kicker">Nghiệm thu sản phẩm</span>
-            <h2 id="product-title" class="sec-title">Sản phẩm hoàn thiện</h2>
-          </div>
-          <p class="sec-lead">
-            Ảnh báo cáo thực tế tại phòng học lớp 9A4.
-          </p>
-  </header>
-
-        <div class="product-split-card">
-          <figure class="product-media-box">
-            <button type="button" class="photo-trigger flip-source" id="product-clip-box" data-lightbox-src="assets/images/anh-05.jpg" aria-label="Phóng to ảnh Sản phẩm hoàn thiện trước lớp 9A4">
-              <img id="product-parallax-img" src="assets/images/anh-05.jpg" alt="Nhóm 2 lớp 9A4 cầm mô hình cấu trúc phân tử DNA hoàn chỉnh đứng trước màn hình STEM lớp học" width="1024" height="767" loading="lazy" decoding="async">
-              <span class="photo-tag">Hình 5 · Tại lớp 9A4</span>
-              <span class="zoom-chip">Phóng to</span>
-            </button>
-          </figure>
-
-          <div class="product-details-col">
-            <h3>Các chi tiết quan sát rõ</h3>
-            <ul class="bullet-list">
-              <li>Khung hộp carton sơn nền xanh dương nhạt, bo dải xốp trắng ở hai đầu trên dưới</li>
-              <li>Trục carton thẳng đứng giữa khung giữ ổn định chuỗi bậc xoắn</li>
-              <li>Các que kem tô hai nửa màu (đỏ–vàng và xanh dương–xanh lá) xếp xoắn đều</li>
-              <li>Mỗi bậc xoay lệch góc 30°–36° theo chiều xoắn phải để thấy rõ cấu trúc hai mạch</li>
-              <li>Hai dãy viên đất sét trắng gắn dọc hai dải mạch ngoài biểu diễn khung đường–phosphate</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. ỨNG DỤNG VÀ Ý NGHĨA (Deep Emerald Jade #102421 + 4 thẻ phân rõ cấu trúc) -->
-    <section class="section theme-jade" id="applications" data-theme="jade" aria-labelledby="apps-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">08</span>
-            <span class="sec-kicker">Liên hệ thực tiễn</span>
-            <h2 id="apps-title" class="sec-title">Ứng dụng và ý nghĩa</h2>
-          </div>
-  </header>
-
-        <div class="apps-grid-2x2">
-          <article class="surface-card app-card">
-            <span class="app-num">01</span>
-            <h3>Y học và chẩn đoán di truyền</h3>
-            <p>Phân tích trình tự DNA hỗ trợ phát hiện sớm một số bệnh di truyền và sản xuất chế phẩm sinh học như insulin tái tổ hợp.</p>
-          </article>
-          <article class="surface-card app-card">
-            <span class="app-num">02</span>
-            <h3>Nhận dạng và huyết thống</h3>
-            <p><strong>Nhận dạng cá nhân:</strong> mỗi người (trừ sinh đôi cùng trứng) có trình tự DNA riêng như dấu vân tay sinh học để đối chiếu danh tính. <strong>Xác minh huyết thống:</strong> con thừa hưởng 50% DNA từ bố và 50% từ mẹ, nên so sánh các đoạn DNA đặc trưng giúp xác định chính xác quan hệ cha–mẹ–con.</p>
-          </article>
-          <article class="surface-card app-card">
-            <span class="app-num">03</span>
-            <h3>Chọn tạo giống nông nghiệp</h3>
-            <p>Chỉ thị phân tử DNA hỗ trợ chọn lọc đặc tính tốt ở cây trồng và vật nuôi, rút ngắn thời gian lai tạo giống mới.</p>
-          </article>
-          <article class="surface-card app-card">
-            <span class="app-num">04</span>
-            <h3>Bảo tồn nguồn gen</h3>
-            <p>Lưu trữ dữ liệu di truyền phục vụ nghiên cứu đa dạng sinh học và bảo tồn các nguồn gen quý hiếm trong tự nhiên.</p>
-          </article>
-        </div>
-
-        <div class="surface-card meaning-banner">
-          <span class="meta-label">Giá trị học tập của mô hình</span>
-          <h3>Gắn kiến thức lý thuyết với thực hành trực quan</h3>
-          <p>Quá trình tự tay cắt dải khung 1–1,5 cm, tô màu cặp base theo nguyên tắc bổ sung A–T và G–C cùng thao tác xoay bậc 30°–36° giúp học sinh hình dung rõ chiều đối song song và tính ổn định của chuỗi xoắn kép DNA ngay trên lớp.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. BÀI THUYẾT TRÌNH (Rạp chiếu Obsidian: Viewer 16:9 + Nút tải PPTX rõ nét) -->
-    <section class="section theme-obsidian presentation-sec" id="presentation" data-theme="dark" aria-labelledby="presentation-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">09</span>
-            <span class="sec-kicker">Trình chiếu trực tiếp và tải tệp gốc</span>
-            <h2 id="presentation-title" class="sec-title">Bài thuyết trình</h2>
-          </div>
-          <p class="sec-lead">
-            Chuyển slide bằng phím mũi tên hoặc chạm vuốt, bấm Toàn màn hình khi báo cáo trước lớp.
-          </p>
-  </header>
-
-        <div class="embed-host" id="embed-host" hidden>
-          <div class="embed-frame-wrap">
-            <iframe id="slide-embed-frame" title="Bài thuyết trình PowerPoint nhúng" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <div class="cinema-viewer" id="slide-viewer" tabindex="0" aria-label="Trình xem slide PowerPoint dự án">
-          <div class="viewer-toolbar">
-            <div class="viewer-meta">
-              <span class="slide-counter" id="slide-counter" aria-live="polite">1 / 7</span>
-              <h3 class="slide-title-current" id="slide-current-title">1. Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản</h3>
-            </div>
-            <div class="viewer-right-ctrls">
-              <span class="viewer-kbd-hint"><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></span>
-              <button type="button" class="ctrl-btn" id="slide-fullscreen-btn" aria-label="Mở toàn màn hình">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Toàn màn hình</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="viewer-deck-layout">
-            <div class="slide-stage" id="slide-viewport">
-              <img id="slide-prev-buffer" class="slide-prev-buffer" alt="" aria-hidden="true" hidden>
-              <img id="slide-main-img" class="slide-main-img" src="assets/slides/slide-01.jpg" alt="Slide 1 bài thuyết trình Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản">
-
-              <div class="slide-fallback" id="slide-fallback" hidden>
-                <div class="fallback-inner">
-                  <span class="meta-label" id="fallback-badge">Slide 01 / 7</span>
-                  <h4 id="fallback-title">1. Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản</h4>
-                  <p>
-                    Chưa có ảnh tại <code id="fallback-path">assets/slides/slide-01.jpg</code>. Xuất slide sang ảnh JPG vào thư mục <code>assets/slides/</code> hoặc tải file gốc bên dưới.
-                  </p>
-                  <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="btn btn-amber">
-                    <span>Tải file PPTX</span>
-                  </a>
-                </div>
-              </div>
-
-              <button type="button" class="stage-arrow stage-arrow--prev" id="slide-prev-btn" aria-label="Slide trước">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button type="button" class="stage-arrow stage-arrow--next" id="slide-next-btn" aria-label="Slide tiếp theo">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-
-            <div class="slide-thumb-strip" id="slide-thumbs" role="list" aria-label="Thanh chọn nhanh các slide"></div>
-          </div>
-
-          <div class="slide-progress-rail" aria-hidden="true">
-            <div class="slide-progress-fill" id="slide-progress-fill"></div>
-          </div>
-        </div>
-
-        <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="pptx-download-bar">
-          <span class="pptx-ext" aria-hidden="true">PPTX</span>
-          <span class="pptx-info">
-            <strong>Tải bài thuyết trình PowerPoint gốc</strong>
-            <span><code>NHOM 2_9A4_STEM THANH PHO.pptx</code> · Định dạng .pptx · 34,8 MB (7 slide)</span>
-          </span>
-          <span class="pptx-action-txt">Tải file PPTX</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 11. NHÓM THỰC HIỆN (Hồ sơ đơn vị dự thi & Thẻ 6 thành viên cân đối hai cột) -->
-    <section class="section theme-walnut" id="team" data-theme="walnut" aria-labelledby="team-title">
-      <div class="container">
-        <header class="sec-header gs-reveal">
-          <div>
-            <span class="sec-num">10</span>
-            <span class="sec-kicker">Hội thi STEM cấp Thành phố · Nhóm 2</span>
-            <h2 id="team-title" class="sec-title">Nhóm thực hiện</h2>
-          </div>
-          <p class="sec-lead">
-            Tập thể học sinh lớp 9A4 phối hợp từ khâu lên ý tưởng, cắt dán khung carton, tô màu base đến lắp ghép và thuyết trình sản phẩm.
-          </p>
-  </header>
-
-        <div class="team-showcase">
-          <aside class="surface-card team-dossier-card">
-            <span class="meta-label">Hồ sơ đơn vị dự thi</span>
-            <h3 class="dossier-school">Trường THCS Hội Nghĩa</h3>
-            <dl class="dossier-list">
-              <div>
-                <dt>Đơn vị thực hiện</dt>
-                <dd>Lớp 9A4 · Nhóm 2</dd>
-              </div>
-              <div>
-                <dt>Môn học</dt>
-                <dd>Khoa học tự nhiên lớp 9</dd>
-              </div>
-              <div>
-                <dt>Giáo viên hướng dẫn</dt>
-                <dd>Đỗ Thị Tuyết Ngân</dd>
-              </div>
-              <div>
-                <dt>Sản phẩm báo cáo</dt>
-                <dd>Mô hình DNA xoắn kép 3D từ que kem gỗ, đất sét khô và bìa carton</dd>
-              </div>
-            </dl>
-          </aside>
-
-          <ul class="member-cards-grid" aria-label="Danh sách 6 thành viên Nhóm 2">
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">01</span>
-                <span class="member-role">Nhóm trưởng</span>
-              </div>
-              <strong class="member-name">Khuất Lương Thảo Ngân</strong>
-            </li>
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">02</span>
-                <span class="member-role">Chuẩn bị vật liệu</span>
-              </div>
-              <strong class="member-name">Trần Chiến Thắng</strong>
-            </li>
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">03</span>
-                <span class="member-role">Lắp ráp mô hình</span>
-              </div>
-              <strong class="member-name">Lê Gia Huy</strong>
-            </li>
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">04</span>
-                <span class="member-role">Ghi chép và đánh giá</span>
-              </div>
-              <strong class="member-name">Lê Trần Minh Anh</strong>
-            </li>
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">05</span>
-                <span class="member-role">Kiểm tra và sửa chữa</span>
-              </div>
-              <strong class="member-name">Hoàng Văn Hải Anh</strong>
-            </li>
-            <li class="surface-card member-card">
-              <div class="member-card-top">
-                <span class="member-num">06</span>
-                <span class="member-role">Thuyết trình</span>
-              </div>
-              <strong class="member-name">Vũ Hoàng Trung Hiếu</strong>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. KẾT & FOOTER -->
-    <section class="section theme-botanical ending-sec" id="ending" data-theme="dark" aria-labelledby="ending-title">
-      <canvas id="ending-dna-canvas" class="ending-canvas" aria-hidden="true"></canvas>
-      <div class="container">
-        <div class="ending-monument">
-          <span class="kicker-tag">Thông điệp khép lại</span>
-          <h2 id="ending-title" class="ending-motto">DNA – nền tảng của sự sống</h2>
-          <span class="ending-rule" aria-hidden="true"></span>
-          <p class="ending-summary">
-            Dự án Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản của Nhóm 2, lớp 9A4, Trường THCS Hội Nghĩa.
-          </p>
-          <div class="ending-actions">
-            <a href="#presentation" class="btn btn-outline-light mag-btn">Xem bài thuyết trình</a>
-            <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="btn btn-amber mag-btn">Tải file PPTX</a>
-          </div>
-        </div>
-      </div>
+      </article>
     </section>
   </main>
 
-  <footer class="site-footer theme-obsidian" data-theme="dark">
-    <div class="container footer-grid">
-      <div class="footer-col-main">
-        <span class="meta-label">Dự án STEM cấp Thành phố · KHTN lớp 9</span>
-        <p class="footer-title">Thiết kế mô hình cấu trúc phân tử DNA từ vật liệu đơn giản</p>
-        <p class="footer-sub">Nhóm 2 · Lớp 9A4 · Trường THCS Hội Nghĩa · GVHD Đỗ Thị Tuyết Ngân</p>
-      </div>
-
-      <nav class="footer-col-nav" aria-label="Điều hướng chân trang">
-        <span class="footer-col-heading">Mục lục nội dung</span>
-        <div class="footer-links">
-          <a href="#hero">Đầu trang</a>
-          <a href="#intro">Giới thiệu</a>
-          <a href="#what-is-dna">DNA là gì?</a>
-          <a href="#structure">Phòng thí nghiệm</a>
-          <a href="#design">Thiết kế</a>
-          <a href="#materials">Nguyên liệu</a>
-          <a href="#product">Sản phẩm</a>
-          <a href="#team">Nhóm 2</a>
-        </div>
-      </nav>
-
-      <div class="footer-col-file">
-        <span class="footer-col-heading">Tư liệu trình chiếu</span>
-        <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="footer-file-card">
-          <strong>NHOM 2_9A4_STEM THANH PHO.pptx</strong>
-          <span>7 slide · 34,8 MB · Tải xuống ngay</span>
-        </a>
-      </div>
-    </div>
-    <div class="container footer-credit-wrap">
-      <p class="footer-credit">-Dev by Tran Chien Thang 2026_KHTN</p>
-    </div>
+  <footer>
+    Nhấn vào từng ảnh để xem kích thước đầy đủ
   </footer>
 
-  <!-- Nút tải cố định gọn góc phải dưới -->
-  <a href="assets/files/NHOM%202_9A4_STEM%20THANH%20PHO.pptx" download class="floating-pptx-btn" id="floating-pptx-btn" aria-label="Tải file PPTX">
-    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3.5v8.5m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Tải PPTX</span>
-  </a>
-
-  <!-- Lightbox FLIP -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" data-open="false" hidden>
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-dialog" id="lightbox-dialog">
-      <header class="lightbox-bar">
-        <span class="lightbox-counter" id="lightbox-counter">1 / 7</span>
-        <div class="lightbox-tools">
-          <button type="button" class="ctrl-btn" id="lightbox-zoom-btn" aria-pressed="false">Phóng to 1.5×</button>
-          <button type="button" class="ctrl-btn" id="lightbox-close-btn" aria-label="Đóng hộp xem ảnh">
-            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-  </header>
-      <div class="lightbox-stage" id="lightbox-stage">
-        <button type="button" class="stage-arrow stage-arrow--prev" id="lightbox-prev-btn" aria-label="Ảnh trước">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="lightbox-media-box">
-          <img id="lightbox-img" src="" alt="">
-        </div>
-        <button type="button" class="stage-arrow stage-arrow--next" id="lightbox-next-btn" aria-label="Ảnh tiếp theo">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <footer class="lightbox-footer">
-        <p id="lightbox-caption"></p>
-        <span class="viewer-kbd-hint"><kbd>←</kbd> <kbd>→</kbd> chuyển ảnh · <kbd>Esc</kbd> đóng</span>
-      </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-btn lightbox-close" id="closeBtn" aria-label="Đóng">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="prevBtn" aria-label="Ảnh trước">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
+    <button class="lightbox-btn lightbox-next" id="nextBtn" aria-label="Ảnh tiếp theo">&#8250;</button>
   </div>
 
-  <img id="flip-proxy" class="flip-proxy" alt="" aria-hidden="true" hidden>
+  <script>
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let currentIndex = 0;
 
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="js/main.js"></script>
+    function openLightbox(index) {
+      currentIndex = (index + cards.length) % cards.length;
+      const img = cards[currentIndex].querySelector('img');
+      const title = cards[currentIndex].querySelector('.card-title').textContent;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => openLightbox(i));
+    });
+
+    document.getElementById('closeBtn').addEventListener('click', closeLightbox);
+    document.getElementById('prevBtn').addEventListener('click', () => openLightbox(currentIndex - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => openLightbox(currentIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+    });
+  </script>
 </body>
 </html>
